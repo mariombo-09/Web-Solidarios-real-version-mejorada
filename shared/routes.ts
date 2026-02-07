@@ -1,7 +1,28 @@
 import { z } from 'zod';
-import { insertContactMessageSchema, insertNewsSchema, insertActivitySchema, news, activities } from './schema';
+import { 
+  insertContactMessageSchema, 
+  insertNewsSchema, 
+  insertActivitySchema, 
+  insertProductSchema,
+  insertPromoCodeSchema,
+  insertReviewSchema,
+  news, 
+  activities,
+  products,
+  promoCodes,
+  reviews
+} from './schema';
 
 export const api = {
+  auth: {
+    me: {
+      method: 'GET' as const,
+      path: '/api/me',
+      responses: {
+        200: z.object({ id: z.number(), username: z.string(), role: z.string() }).nullable()
+      }
+    }
+  },
   contact: {
     submit: {
       method: 'POST' as const,
@@ -21,13 +42,11 @@ export const api = {
         200: z.array(z.custom<typeof news.$inferSelect>())
       }
     },
-    get: {
-      method: 'GET' as const,
-      path: '/api/news/:id',
-      responses: {
-        200: z.custom<typeof news.$inferSelect>(),
-        404: z.object({ message: z.string() })
-      }
+    create: {
+      method: 'POST' as const,
+      path: '/api/admin/news',
+      input: insertNewsSchema,
+      responses: { 201: z.custom<typeof news.$inferSelect>(), 403: z.object({ message: z.string() }) }
     }
   },
   activities: {
@@ -37,6 +56,30 @@ export const api = {
       responses: {
         200: z.array(z.custom<typeof activities.$inferSelect>())
       }
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/admin/activities',
+      input: insertActivitySchema,
+      responses: { 201: z.custom<typeof activities.$inferSelect>(), 403: z.object({ message: z.string() }) }
+    }
+  },
+  store: {
+    products: {
+      method: 'GET' as const,
+      path: '/api/products',
+      responses: { 200: z.array(z.custom<typeof products.$inferSelect>()) }
+    },
+    createProduct: {
+      method: 'POST' as const,
+      path: '/api/admin/products',
+      input: insertProductSchema,
+      responses: { 201: z.custom<typeof products.$inferSelect>(), 403: z.object({ message: z.string() }) }
+    },
+    promoCodes: {
+      method: 'GET' as const,
+      path: '/api/admin/promo-codes',
+      responses: { 200: z.array(z.custom<typeof promoCodes.$inferSelect>()) }
     }
   }
 };

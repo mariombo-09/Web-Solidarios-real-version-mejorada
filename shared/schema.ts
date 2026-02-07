@@ -1,18 +1,11 @@
-import { pgTable, text, serial, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, integer, boolean, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const contactMessages = pgTable("contact_messages", {
+export const users = pgTable("users", {
   id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  message: text("message").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-export const insertContactMessageSchema = createInsertSchema(contactMessages).omit({
-  id: true,
-  createdAt: true,
+  username: text("username").notNull().unique(),
+  role: text("role").notNull().default("user"), // "admin" or "user"
 });
 
 export const news = pgTable("news", {
@@ -25,11 +18,6 @@ export const news = pgTable("news", {
   publishedAt: timestamp("published_at").defaultNow(),
 });
 
-export const insertNewsSchema = createInsertSchema(news).omit({
-  id: true,
-  publishedAt: true,
-});
-
 export const activities = pgTable("activities", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
@@ -39,15 +27,52 @@ export const activities = pgTable("activities", {
   imageUrl: text("image_url").notNull(),
 });
 
-export const insertActivitySchema = createInsertSchema(activities).omit({
-  id: true,
+export const products = pgTable("products", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  price: real("price").notNull(),
+  category: text("category").notNull(),
+  imageUrl: text("image_url").notNull(),
+  stock: integer("stock").notNull().default(0),
 });
 
-export type ContactMessage = typeof contactMessages.$inferSelect;
-export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
+export const promoCodes = pgTable("promo_codes", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull().unique(),
+  discount: integer("discount").notNull(), // percentage
+  active: boolean("active").notNull().default(true),
+});
 
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  productId: integer("product_id").notNull(),
+  userId: integer("user_id").notNull(),
+  rating: integer("rating").notNull(),
+  comment: text("comment").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const contactMessages = pgTable("contact_messages", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  message: text("message").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertUserSchema = createInsertSchema(users);
+export const insertNewsSchema = createInsertSchema(news).omit({ id: true, publishedAt: true });
+export const insertActivitySchema = createInsertSchema(activities).omit({ id: true });
+export const insertProductSchema = createInsertSchema(products).omit({ id: true });
+export const insertPromoCodeSchema = createInsertSchema(promoCodes).omit({ id: true });
+export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
+export const insertContactMessageSchema = createInsertSchema(contactMessages).omit({ id: true, createdAt: true });
+
+export type User = typeof users.$inferSelect;
 export type NewsItem = typeof news.$inferSelect;
-export type InsertNewsItem = z.infer<typeof insertNewsSchema>;
-
 export type Activity = typeof activities.$inferSelect;
-export type InsertActivity = z.infer<typeof insertActivitySchema>;
+export type Product = typeof products.$inferSelect;
+export type PromoCode = typeof promoCodes.$inferSelect;
+export type Review = typeof reviews.$inferSelect;
+export type ContactMessage = typeof contactMessages.$inferSelect;
