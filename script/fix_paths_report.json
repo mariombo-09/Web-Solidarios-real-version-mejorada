@@ -1,0 +1,82 @@
+[
+  {
+    "file": "client/src/components/Footer.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/aviso-legal",
+    "suggestion": null,
+    "raw": "href=\"/aviso-legal\""
+  },
+  {
+    "file": "client/src/components/Footer.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/privacidad",
+    "suggestion": null,
+    "raw": "href=\"/privacidad\""
+  },
+  {
+    "file": "client/src/components/Footer.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/cookies",
+    "suggestion": null,
+    "raw": "href=\"/cookies\""
+  },
+  {
+    "file": "client/src/components/Footer.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/contacto",
+    "suggestion": null,
+    "raw": "href=\"/contacto\""
+  },
+  {
+    "file": "client/src/pages/Home.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/apadrinamiento",
+    "suggestion": null,
+    "raw": "href=\"/apadrinamiento\""
+  },
+  {
+    "file": "client/src/pages/Home.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/razon-de-ser",
+    "suggestion": null,
+    "raw": "href=\"/razon-de-ser\""
+  },
+  {
+    "file": "client/src/pages/Home.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/noticias",
+    "suggestion": null,
+    "raw": "href=\"/noticias\""
+  },
+  {
+    "file": "client/src/pages/Home.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/noticias",
+    "suggestion": null,
+    "raw": "href=\"/noticias\""
+  },
+  {
+    "file": "client/src/pages/Home.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/actividades",
+    "suggestion": null,
+    "raw": "href=\"/actividades\""
+  },
+  {
+    "file": "client/src/pages/Home.tsx",
+    "type": "attr-path",
+    "attr": "href",
+    "original": "/contacto",
+    "suggestion": null,
+    "raw": "href=\"/contacto\""
+  }
+]
