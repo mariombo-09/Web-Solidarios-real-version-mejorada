@@ -42,6 +42,14 @@ export const api = {
         200: z.array(z.custom<typeof news.$inferSelect>())
       }
     },
+    get: {
+      method: 'GET' as const,
+      path: '/api/news/:id',
+      responses: {
+        200: z.custom<typeof news.$inferSelect>(),
+        404: z.object({ message: z.string() })
+      }
+    },
     create: {
       method: 'POST' as const,
       path: '/api/admin/news',
