@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { db, DB_AVAILABLE } from "./db";
 import {
   contactMessages,
   news,
@@ -49,4 +49,38 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-export const storage = new DatabaseStorage();
+class InMemoryStorage implements IStorage {
+  news: any[] = [];
+  activities: any[] = [];
+  contactMessages: any[] = [];
+
+  async createContactMessage(message: InsertContactMessage): Promise<void> {
+    this.contactMessages.push({ ...message, id: this.contactMessages.length + 1, createdAt: new Date() } as any);
+  }
+
+  async getNews(): Promise<NewsItem[]> {
+    return this.news.slice().sort((a,b) => (new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()));
+  }
+
+  async getNewsItem(id: number): Promise<NewsItem | undefined> {
+    return this.news.find(n => n.id === id);
+  }
+
+  async createNews(item: InsertNewsItem): Promise<NewsItem> {
+    const newItem = { ...item, id: this.news.length + 1, publishedAt: new Date() } as any;
+    this.news.push(newItem);
+    return newItem;
+  }
+
+  async getActivities(): Promise<Activity[]> {
+    return this.activities.slice().sort((a,b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
+  }
+
+  async createActivity(activity: InsertActivity): Promise<Activity> {
+    const newActivity = { ...activity, id: this.activities.length + 1 } as any;
+    this.activities.push(newActivity);
+    return newActivity;
+  }
+}
+
+export const storage = DB_AVAILABLE ? new DatabaseStorage() : new InMemoryStorage();
